@@ -1,0 +1,98 @@
+{
+  "spring-50-r1": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "commit": "23ac56b4dab67356baefc564f2b68e7e6c09df6b",
+    "limits": "API: 0.5 CPU / 512 MiB ; Laravel FPM 448 MiB + nginx 64 MiB, nginx +0.1 CPU",
+    "jmeter": "5.6.3",
+    "sampling_interval_s": 1
+  },
+  "laravel-200-r1": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "commit": "23ac56b4dab67356baefc564f2b68e7e6c09df6b",
+    "limits": "API: 0.5 CPU / 512 MiB ; Laravel FPM 448 MiB + nginx 64 MiB, nginx +0.1 CPU",
+    "jmeter": "5.6.3",
+    "sampling_interval_s": 1
+  },
+  "express-200-r1": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "commit": "23ac56b4dab67356baefc564f2b68e7e6c09df6b",
+    "limits": "API: 0.5 CPU / 512 MiB ; Laravel FPM 448 MiB + nginx 64 MiB, nginx +0.1 CPU",
+    "jmeter": "5.6.3",
+    "sampling_interval_s": 1
+  },
+  "express-50-r1": {
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "commit": "23ac56b4dab67356baefc564f2b68e7e6c09df6b",
+    "limits": "API: 0.5 CPU / 512 MiB ; Laravel FPM 448 MiB + nginx 64 MiB, nginx +0.1 CPU",
+    "jmeter": "5.6.3",
+    "sampling_interval_s": 1
+  },
+  "spring-100-r1": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "commit": "23ac56b4dab67356baefc564f2b68e7e6c09df6b",
+    "limits": "API: 0.5 CPU / 512 MiB ; Laravel FPM 448 MiB + nginx 64 MiB, nginx +0.1 CPU",
+    "jmeter": "5.6.3",
+    "sampling_interval_s": 1
+  },
+  "spring-10-r1": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "commit": "23ac56b4dab67356baefc564f2b68e7e6c09df6b",
+    "limits": "API: 0.5 CPU / 512 MiB ; Laravel FPM 448 MiB + nginx 64 MiB, nginx +0.1 CPU",
+    "jmeter": "5.6.3",
+    "sampling_interval_s": 1
+  },
+  "laravel-10-r1": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "commit": "23ac56b4dab67356baefc564f2b68e7e6c09df6b",
+    "limits": "API: 0.5 CPU / 512 MiB ; Laravel FPM 448 MiB + nginx 64 MiB, nginx +0.1 CPU",
+    "jmeter": "5.6.3",
+    "sampling_interval_s": 1
+  },
+  "spring-200-r1": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "commit": "23ac56b4dab67356baefc564f2b68e7e6c09df6b",
+    "limits": "API: 0.5 CPU / 512 MiB ; Laravel FPM 448 MiB + nginx 64 MiB, nginx +0.1 CPU",
+    "jmeter": "5.6.3",
+    "sampling_interval_s": 1
+  },
+  "express-10-r1": {
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "commit": "23ac56b4dab67356baefc564f2b68e7e6c09df6b",
+    "limits": "API: 0.5 CPU / 512 MiB ; Laravel FPM 448 MiB + nginx 64 MiB, nginx +0.1 CPU",
+    "jmeter": "5.6.3",
+    "sampling_interval_s": 1
+  },
+  "express-100-r1": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "commit": "23ac56b4dab67356baefc564f2b68e7e6c09df6b",
+    "limits": "API: 0.5 CPU / 512 MiB ; Laravel FPM 448 MiB + nginx 64 MiB, nginx +0.1 CPU",
+    "jmeter": "5.6.3",
+    "sampling_interval_s": 1
+  },
+  "laravel-100-r1": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "commit": "23ac56b4dab67356baefc564f2b68e7e6c09df6b",
+    "limits": "API: 0.5 CPU / 512 MiB ; Laravel FPM 448 MiB + nginx 64 MiB, nginx +0.1 CPU",
+    "jmeter": "5.6.3",
+    "sampling_interval_s": 1
+  },
+  "laravel-50-r1": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "commit": "23ac56b4dab67356baefc564f2b68e7e6c09df6b",
+    "limits": "API: 0.5 CPU / 512 MiB ; Laravel FPM 448 MiB + nginx 64 MiB, nginx +0.1 CPU",
+    "jmeter": "5.6.3",
+    "sampling_interval_s": 1
+  }
+}

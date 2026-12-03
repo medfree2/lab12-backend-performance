@@ -136,6 +136,10 @@ Comparer les mêmes opérations, données, limites et durées. Le débit CRUD co
 
 [Consignes du Lab 12](https://mliaedu.toubkalit.com/student/courses/53/labs/513).
 
+## Résultats vérifiés
+
+Les **24 mesures complètes** totalisent **2 000 431 requêtes sans erreur HTTP**. Consulter le [tableau comparatif](docs/mesures/RAPPORT.md), le [CSV](docs/mesures/comparaison.csv), le [rapport HTML](docs/mesures/rapport.html) et l’[analyse critique](docs/mesures/ANALYSE.md). Les profils durent 60, 120, 180 et 240 secondes par scénario.
+
 ## Captures d’écran réelles
 
 Ces captures proviennent du navigateur et montrent les fichiers du dépôt et les étapes réellement exécutées. Une étape réussie ne signifie pas que toute la chaîne est terminée.
@@ -160,3 +164,6 @@ Ces captures proviennent du navigateur et montrent les fichiers du dépôt et le
 
 ![Mesure Express à 10 utilisateurs réussie](docs/captures/lab12-05.jpg)
 
+### 6. Les douze configurations et le rapport sont validés
+
+![Validation complète des mesures JMeter](docs/captures/lab12-06.jpg)
