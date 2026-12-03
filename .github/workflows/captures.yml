@@ -1,0 +1,57 @@
+name: Captures des mesures executees
+on:
+  push:
+    branches: [main]
+    paths: ['preuves/**', '.github/workflows/captures.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mesures:
+    # Chaque API est mesurée dans un environnement distinct avec les mêmes paramètres.
+    strategy:
+      fail-fast: false
+      matrix: {framework: [spring, express, laravel]}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', cache: maven, cache-dependency-path: spring-api/pom.xml}
+      - uses: docker/setup-buildx-action@v3
+      - run: python3 scripts/setup.py
+      - run: bash preuves/construire.sh
+      # Distribution officielle Apache ; empreinte contrôlée avant son exécution.
+      - name: Installer JMeter
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --retry 2 --max-time 180 -fsSLO https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-5.6.3.tgz
+          curl --retry 2 --max-time 30 -fsSLO https://downloads.apache.org/jmeter/binaries/apache-jmeter-5.6.3.tgz.sha512
+          python3 - <<'PY'
+          import hashlib,re
+          from pathlib import Path
+          f=Path('apache-jmeter-5.6.3.tgz')
+          expected=re.search(r'[a-fA-F0-9]{128}',Path(str(f)+'.sha512').read_text()).group().lower()
+          assert hashlib.sha512(f.read_bytes()).hexdigest()==expected
+          PY
+          tar xzf apache-jmeter-5.6.3.tgz
+          echo "JMETER=$RUNNER_TEMP/apache-jmeter-5.6.3/bin/jmeter" >> "$GITHUB_ENV"
+      - name: Mesurer puis generer les rapports natifs
+        env: {FRAMEWORK: '${{ matrix.framework }}'}
+        run: |
+          set -a; source .env; set +a
+          python3 scripts/benchmark.py --framework "$FRAMEWORK" --users 10 --jmeter "$JMETER"
+          for scenario in read crud; do
+            "$JMETER" -g "results/benchmarks/$FRAMEWORK-10-r1/$scenario.jtl" -o "results/reports/$FRAMEWORK-$scenario"
+          done
+      - run: bash preuves/installer-navigateur.sh
+      - name: Capturer les rapports apres mesure
+        env: {FRAMEWORK: '${{ matrix.framework }}', LAB_NUMBER: '12'}
+        run: node preuves/capture.cjs jmeter
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'captures-lab12-${{ matrix.framework }}', path: results/}
+      - run: docker compose down -v
+        if: always()
