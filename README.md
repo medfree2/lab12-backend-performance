@@ -138,3 +138,28 @@ Pour réinitialiser volontairement le jeu dédié : `CONFIRM_RESET=products_db b
 Comparer les mêmes opérations, données, limites et durées. Le débit CRUD compte les requêtes HTTP (POST, PUT, DELETE), pas les commandes métier. Spring utilise Hikari, Express un pool mysql2, tous deux limités à 10 connexions ; PHP-FPM utilise un modèle par requête. Laravel totalise FPM et nginx ; nginx dispose de 0.1 CPU supplémentaire, ce biais est indiqué dans le rapport. Les mesures CPU/mémoire sont échantillonnées. Une unique répétition ne suffit pas pour conclure à une supériorité générale : répéter au moins 3 fois sur une machine identique en alternant les frameworks. Les valeurs du tableau fictif du support ne sont jamais recopiées comme résultats.
 
 [Consignes du Lab 12](https://mliaedu.toubkalit.com/student/courses/53/labs/513).
+
+## Captures d’écran réelles
+
+Ces captures proviennent du navigateur et montrent les fichiers du dépôt et les étapes réellement exécutées. Une étape réussie ne signifie pas que toute la chaîne est terminée.
+
+### 1. Script de mesure reproductible
+
+![Script de mesure reproductible](docs/captures/lab12-01.jpg)
+
+### 2. Configuration Docker Compose
+
+![Configuration Docker Compose](docs/captures/lab12-02.jpg)
+
+### 3. Contrat OpenAPI
+
+![Contrat OpenAPI](docs/captures/lab12-03.jpg)
+
+### 4. Scénario JMeter de création, modification et suppression
+
+![Scénario JMeter de création, modification et suppression](docs/captures/lab12-04.jpg)
+
+### 5. Mesure Express à 10 utilisateurs réussie
+
+![Mesure Express à 10 utilisateurs réussie](docs/captures/lab12-05.jpg)
+
