@@ -67,7 +67,10 @@ async function jmeter(browser){
   await page.goto(`http://127.0.0.1:8765/${framework}-${scenario}/index.html`);
   await page.getByText('Statistics',{exact:true}).first().waitFor({timeout:30000});
   await page.locator('#statisticsTable tbody tr').first().waitFor({timeout:30000});
-  await shot(page,String(offset+i+1).padStart(2,'0'));
+  await page.locator('#statisticsTable').scrollIntoViewIfNeeded();
+  await page.screenshot({path:path.join(out,`lab${lab}-${String(offset+i+1).padStart(2,'0')}.jpg`),type:'jpeg',quality:80,fullPage:false});
+  records.push({file:`lab${lab}-${String(offset+i+1).padStart(2,'0')}.jpg`,url:page.url(),captured_at:new Date().toISOString(),browser:'Chromium',environment:'Rapports JMeter réels dans GitHub Actions',commit:process.env.GITHUB_SHA});
+  fs.writeFileSync(metaFile,JSON.stringify(records,null,2));
  }
 }
 async function login(context){

@@ -1,0 +1,61 @@
+name: Rapports des mesures conservees
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/rapports.yml']
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Exécution contenant les mesures JTL brutes
+        default: '47201114784'
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rapports:
+    strategy:
+      fail-fast: false
+      matrix: {framework: [spring, express, laravel]}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      # Les mesures proviennent d'API réellement exécutées lors du run indiqué.
+      - uses: actions/download-artifact@v4
+        with:
+          name: captures-lab12-${{ matrix.framework }}
+          path: results
+          run-id: ${{ inputs.source_run || 47201114784 }}
+          github-token: ${{ github.token }}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      # Distribution officielle Apache ; empreinte contrôlée avant son exécution.
+      - name: Installer JMeter
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --retry 2 --max-time 180 -fsSLO https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-5.6.3.tgz
+          curl --retry 2 --max-time 30 -fsSLO https://downloads.apache.org/jmeter/binaries/apache-jmeter-5.6.3.tgz.sha512
+          python3 - <<'PY'
+          import hashlib,re
+          from pathlib import Path
+          f=Path('apache-jmeter-5.6.3.tgz')
+          expected=re.search(r'[a-fA-F0-9]{128}',Path(str(f)+'.sha512').read_text()).group().lower()
+          assert hashlib.sha512(f.read_bytes()).hexdigest()==expected
+          PY
+          tar xzf apache-jmeter-5.6.3.tgz
+          echo "JMETER=$RUNNER_TEMP/apache-jmeter-5.6.3/bin/jmeter" >> "$GITHUB_ENV"
+      - name: Regenerer les rapports sans modifier les mesures brutes
+        env: {FRAMEWORK: '${{ matrix.framework }}'}
+        run: |
+          rm -rf results/reports results/captures
+          python3 preuves/rapports.py "$FRAMEWORK" "$JMETER"
+      - run: bash preuves/installer-navigateur.sh
+      - name: Capturer les rapports JMeter natifs
+        env: {FRAMEWORK: '${{ matrix.framework }}', LAB_NUMBER: '12'}
+        run: node preuves/capture.cjs jmeter
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'rapports-lab12-${{ matrix.framework }}', path: results/}
