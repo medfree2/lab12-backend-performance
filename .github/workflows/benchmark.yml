@@ -1,0 +1,57 @@
+name: Mesures JMeter
+on:
+ push:
+  branches: [main]
+  paths-ignore: ['docs/**', 'README.md', 'results/**']
+ workflow_dispatch:
+  inputs:
+   profile:
+    description: Durées complètes ou validation courte
+    type: choice
+    options: [complet, court]
+    default: complet
+permissions:
+ contents: read
+jobs:
+ measure:
+  strategy:
+   fail-fast: false
+   max-parallel: 12
+   matrix:
+    framework: [spring, express, laravel]
+    users: [10, 50, 100, 200]
+  runs-on: ubuntu-latest
+  timeout-minutes: 35
+  steps:
+   - uses: actions/checkout@v4
+   - uses: actions/setup-java@v4
+     with: {distribution: temurin, java-version: '21'}
+   - run: python3 scripts/setup.py
+   - run: docker compose up -d --build --wait --wait-timeout 240
+   - name: Mesurer deux scénarios indépendants
+     run: |
+      set -a
+      source .env
+      set +a
+      JMETER=$(bash scripts/install-jmeter.sh)
+      EXTRA=""
+      if [[ "${{ github.event.inputs.profile }}" == "court" ]]; then EXTRA="--duration 10"; fi
+      python3 scripts/benchmark.py --framework ${{ matrix.framework }} --users ${{ matrix.users }} --jmeter "$JMETER" $EXTRA
+   - uses: actions/upload-artifact@v4
+     if: always()
+     with:
+      name: mesure-${{ matrix.framework }}-${{ matrix.users }}
+      path: results/
+   - run: docker compose down -v
+     if: always()
+ report:
+  if: always()
+  needs: measure
+  runs-on: ubuntu-latest
+  steps:
+   - uses: actions/checkout@v4
+   - uses: actions/download-artifact@v4
+     with: {pattern: 'mesure-*', path: results, merge-multiple: true}
+   - run: python3 scripts/report.py
+   - uses: actions/upload-artifact@v4
+     with: {name: rapport-comparatif, path: results/rapport/}

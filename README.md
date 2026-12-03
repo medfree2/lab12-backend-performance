@@ -1,2 +1,140 @@
-# lab12-backend-performance
-Lab 12 — Comparaison Spring Boot, Express et Laravel : JMeter, mesures réelles et protocole reproductible.
+# Lab 12 — Comparaison des performances et architectures backend
+
+**Mohammed Noureddine**  
+Master Professionnel d’Université – Intelligence Artificielle, Ingénierie des Données et Développement Web/Mobile (IAIDDWM).
+
+## Objectif
+
+Trois API produit fonctionnellement comparables : Java 21 / Spring Boot 3.5 / JPA, Node.js 22 / Express 5 / mysql2, PHP 8.4 / Laravel 12 / Eloquent. Les trois utilisent MySQL 8.4, la même table et les mêmes données. L’historique des projets précédents est expliqué dans [PROVENANCE.md](docs/PROVENANCE.md).
+
+## Démarrage sous Windows
+
+Installer Docker Desktop avec Docker Compose, Git et Python 3. La virtualisation matérielle doit être active pour Docker Desktop. Les trois runtimes n’ont pas besoin d’être installés sur Windows lorsqu’on utilise les conteneurs.
+
+Dans PowerShell :
+
+```powershell
+git clone https://github.com/medfree2/lab12-backend-performance.git
+cd lab12-backend-performance
+python scripts/setup.py
+docker compose up -d --build --wait --wait-timeout 240
+docker compose ps
+```
+
+Le script crée `.env` avec des valeurs aléatoires pour la base, la clé API et APP_KEY. Il refuse d’écraser un fichier existant et n’affiche pas les secrets. MySQL n’est pas exposé sur un port hôte. Les API écoutent uniquement sur l’interface locale.
+
+| API | Produits | Documentation interactive | Description exportée |
+| --- | --- | --- | --- |
+| Spring Boot | http://localhost:8080/api/products | http://localhost:8080/swagger-ui/index.html | /v3/api-docs |
+| Express | http://localhost:3000/api/products | http://localhost:3000/api-docs | /openapi.json |
+| Laravel | http://localhost:8000/api/products | http://localhost:8000/api/documentation | /docs/api-docs.json |
+
+## Contrat HTTP et sécurité
+
+| Méthode | Route | Réponse |
+| --- | --- | --- |
+| GET | `/api/health` | 200 si la connexion SQL répond |
+| GET | `/api/products` | 200, tableau trié par ID |
+| POST | `/api/products` | 201, produit créé |
+| GET | `/api/products/{id}` | 200 / 404 |
+| PUT | `/api/products/{id}` | 200, nom et prix remplacés |
+| PATCH | `/api/products/{id}/price` | 200, seul le prix change |
+| DELETE | `/api/products/{id}` | 204, corps vide |
+
+Toutes les routes produit demandent `Authorization: Bearer <API_KEY>`. La santé et les interfaces de documentation restent consultables sans clé. Saisir la clé locale dans le bouton d’autorisation Swagger ou dans l’environnement Postman, jamais dans un fichier partagé. Ce mécanisme simple répond à l’exercice du Lab 11 ; il ne remplace pas les rôles et tokens Sanctum du Lab 10.
+
+Corps de création / remplacement :
+
+```json
+{"name":"Clavier mécanique","price":79.99}
+```
+
+Le nom est obligatoire, limité à 255 caractères, et le prix est positif ou nul avec au maximum deux décimales et 99999999.99. Les erreurs de validation renvoient 400 sous Spring/Express et 422 sous Laravel. Un identifiant absent renvoie 404 ; une clé absente ou invalide renvoie 401. Les requêtes SQL sont paramétrées et les messages d’erreur ne révèlent pas la connexion SQL.
+
+## Documentation OpenAPI
+
+`openapi/openapi.yaml` décrit les six opérations produit, leurs corps, schémas, codes de réponse et le mécanisme Bearer. Le contenu JSON des fichiers `.yaml` est du YAML 1.2 valide. Springdoc génère aussi sa description depuis les annotations Java. Express intègre swagger-jsdoc et swagger-ui-express. Laravel utilise L5-Swagger et les attributs OpenAPI des contrôleurs ; le fichier généré est conservé dans `openapi/laravel-generated.json`.
+
+```powershell
+npm ci
+node scripts/validate-openapi.cjs
+```
+
+Les fichiers peuvent être importés dans Postman avec « Importer ». Les collections prêtes à l’emploi figurent dans `postman/` avec un environnement par backend. Renseigner localement `API_KEY` à partir du `.env`. La création enregistre automatiquement l’identifiant réutilisé par les requêtes suivantes.
+
+## Tests
+
+Java : `mvn -B -f spring-api/pom.xml verify`.  
+Express : `npm ci --prefix express-api`, puis `npm run lint --prefix express-api` et `npm test --prefix express-api`.  
+Laravel : `composer install --working-dir=laravel-api`, copier son `.env.example` vers `.env`, puis depuis `laravel-api`, `php artisan key:generate` et `php artisan test`.
+
+Pour Newman, Node.js 22 est requis sur le poste de lancement. Les API doivent déjà tourner. Sous PowerShell :
+
+```powershell
+npm ci
+$ligne = Get-Content .env | Where-Object { $_ -like "API_KEY=*" }
+$env:API_KEY = $ligne.Substring(8)
+npm run test:api
+Remove-Item Env:API_KEY
+```
+
+Newman vérifie santé, refus sans clé, création, liste, consultation, remplacement, modification de prix, suppression et 404 après suppression. Il produit des rapports HTML et JSON dans `results/newman`. La clé est masquée dans les rapports sauvegardés. Le script `scripts/smoke.py` ajoute 18 requêtes HTTP réelles et conserve les réponses sans en-têtes sensibles.
+
+## Docker et diagnostics
+
+Les Dockerfiles utilisent plusieurs étapes, ne copient pas `.env`, les dépendances de développement ni les caches locaux. Spring et Express tournent sans utilisateur root. Laravel sépare FPM et nginx dans deux conteneurs ; la limite mémoire cumulée est de 512 MiB. Les trois API ont des contrôles de santé qui interrogent la base. Les données initiales sont créées par MySQL, pas pendant le build d’image.
+
+```powershell
+docker compose logs spring-api
+docker compose logs laravel-php laravel-api
+docker image ls
+docker compose down
+```
+
+Les volumes sont conservés par `down`. La suppression volontaire du volume de test avec `down -v` remet le laboratoire à zéro. Ne pas connecter les scripts de mesure ou les tests à une base personnelle. La taille réelle des images est à lire dans `results/images.txt` ; la livraison ne prétend pas atteindre arbitrairement 100 ou 120 Mo.
+
+## Vérification automatique et preuves
+
+Le workflow **Validation complète** exécute les tests des trois langages, puis construit et démarre le Compose réel. Il vérifie les endpoints, lance Newman et conserve les rapports, journaux Docker et tailles des images comme artefacts GitHub Actions. La suite Laravel est rejouée sur un service MySQL de test distinct.
+
+Voir les exécutions dans l’onglet Actions. Les preuves de l’exécution livrée et les captures réelles sont dans `docs/` lorsqu’elles ont été rapatriées. Les QCM MLIAEdu ne sont pas passés par ces scripts.
+
+## Références
+
+- [Consignes du Lab 11](https://mliaedu.toubkalit.com/student/courses/53/labs/512)
+- [Springdoc](https://springdoc.org/)
+- [L5-Swagger](https://github.com/DarkaOnLine/L5-Swagger)
+- [Démarrage et santé Docker Compose](https://docs.docker.com/compose/how-tos/startup-order/)
+- [Newman](https://github.com/postmanlabs/newman)
+
+## Protocole JMeter et résultats
+
+Les plans complets sont `jmeter/read.jmx` et `jmeter/crud.jmx`. Ils sont paramétrés par nombre d’utilisateurs, durée, montée progressive, port et clé API. Le scénario CRUD crée un identifiant distinct par thread, le réutilise en PUT puis le supprime. Aucune suppression concurrente d’un identifiant fixe n’est utilisée.
+
+| Utilisateurs | Montée progressive | Durée par scénario |
+| ---: | ---: | ---: |
+| 10 | 5 s | 60 s |
+| 50 | 10 s | 120 s |
+| 100 | 15 s | 180 s |
+| 200 | 20 s | 240 s |
+
+Le workflow **Mesures JMeter** exécute les 24 couples API / charge / scénario avec les durées complètes sur le premier push. Une exécution manuelle peut choisir le profil court pour vérifier rapidement le protocole. Chaque combinaison est isolée sur un runner, chaque scénario remet à zéro le jeu de test et effectue 30 requêtes de préchauffage. La concurrence de jobs est limitée à 12.
+
+Sous Linux ou Git Bash, depuis la racine et avec `.env` chargé :
+
+```bash
+set -a; source .env; set +a
+JMETER=$(bash scripts/install-jmeter.sh)
+python3 scripts/benchmark.py --framework spring --users 10 --jmeter "$JMETER"
+python3 scripts/report.py
+```
+
+Le script vérifie l’empreinte officielle SHA-512 de JMeter 5.6.3. Les fichiers bruts JTL, traces, métriques CPU/mémoire et métadonnées du runner sont conservés dans les artefacts de chaque job. `scripts/report.py` produit CSV, HTML et un rapport Markdown à partir des mesures réelles, sans résultats fictifs. Les erreurs HTTP font échouer le job mais restent enregistrées et visibles.
+
+Pour réinitialiser volontairement le jeu dédié : `CONFIRM_RESET=products_db bash scripts/reset_db.sh`. L’identifiant de base est contrôlé avant toute réinitialisation.
+
+### Interprétation
+
+Comparer les mêmes opérations, données, limites et durées. Le débit CRUD compte les requêtes HTTP (POST, PUT, DELETE), pas les commandes métier. Spring utilise Hikari, Express un pool mysql2, tous deux limités à 10 connexions ; PHP-FPM utilise un modèle par requête. Laravel totalise FPM et nginx ; nginx dispose de 0.1 CPU supplémentaire, ce biais est indiqué dans le rapport. Les mesures CPU/mémoire sont échantillonnées. Une unique répétition ne suffit pas pour conclure à une supériorité générale : répéter au moins 3 fois sur une machine identique en alternant les frameworks. Les valeurs du tableau fictif du support ne sont jamais recopiées comme résultats.
+
+[Consignes du Lab 12](https://mliaedu.toubkalit.com/student/courses/53/labs/513).
