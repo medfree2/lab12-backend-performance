@@ -2,7 +2,7 @@ name: Mesures JMeter
 on:
  push:
   branches: [main]
-  paths-ignore: ['docs/**', 'README.md', 'results/**']
+  paths: ['spring-api/**', 'express-api/**', 'laravel-api/**', 'jmeter/**', 'scripts/**', 'docker-compose.yml', 'sql/**', '.github/workflows/benchmark.yml']
  workflow_dispatch:
   inputs:
    profile:
@@ -37,6 +37,12 @@ jobs:
       EXTRA=""
       if [[ "${{ github.event.inputs.profile }}" == "court" ]]; then EXTRA="--duration 10"; fi
       python3 scripts/benchmark.py --framework ${{ matrix.framework }} --users ${{ matrix.users }} --jmeter "$JMETER" $EXTRA
+   - name: Diagnostics de la mesure
+     if: always()
+     run: |
+      mkdir -p results/diagnostics-${{ matrix.framework }}-${{ matrix.users }}
+      docker compose ps > results/diagnostics-${{ matrix.framework }}-${{ matrix.users }}/compose-ps.txt
+      docker compose logs --no-color > results/diagnostics-${{ matrix.framework }}-${{ matrix.users }}/compose.log
    - uses: actions/upload-artifact@v4
      if: always()
      with:
