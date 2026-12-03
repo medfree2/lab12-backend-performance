@@ -43,6 +43,7 @@ jobs:
         run: |
           set -a; source .env; set +a
           python3 scripts/benchmark.py --framework "$FRAMEWORK" --users 10 --jmeter "$JMETER"
+          mkdir -p results/reports
           for scenario in read crud; do
             "$JMETER" -g "results/benchmarks/$FRAMEWORK-10-r1/$scenario.jtl" -o "results/reports/$FRAMEWORK-$scenario"
           done
