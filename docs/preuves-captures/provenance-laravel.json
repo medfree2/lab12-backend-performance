@@ -1,0 +1,18 @@
+[
+  {
+    "file": "lab12-05.jpg",
+    "url": "http://127.0.0.1:8765/laravel-read/index.html",
+    "captured_at": "2026-12-03T21:06:51.640Z",
+    "browser": "Chromium",
+    "environment": "Rapports JMeter réels dans GitHub Actions",
+    "commit": "0979a3063f335bdd906e9fb5bc86b3ef4ed9ae80"
+  },
+  {
+    "file": "lab12-06.jpg",
+    "url": "http://127.0.0.1:8765/laravel-crud/index.html",
+    "captured_at": "2026-12-03T21:06:51.822Z",
+    "browser": "Chromium",
+    "environment": "Rapports JMeter réels dans GitHub Actions",
+    "commit": "0979a3063f335bdd906e9fb5bc86b3ef4ed9ae80"
+  }
+]

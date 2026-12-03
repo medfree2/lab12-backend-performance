@@ -1,0 +1,6 @@
+{
+  "source": "results/benchmarks/spring-10-r1/crud.jtl",
+  "sha256_source": "6d284a3c0ae9b974f3e304f126f02b1fc86bee759ef79aba4f87c05c2ad8718d",
+  "samples": 28615,
+  "traitement": "Regroupement des identifiants dans les libellés de route uniquement"
+}

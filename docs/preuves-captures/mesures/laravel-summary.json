@@ -1,0 +1,34 @@
+[
+  {
+    "framework": "laravel",
+    "users": 10,
+    "scenario": "read",
+    "repetition": 1,
+    "configured_duration_s": 60,
+    "samples": 6048,
+    "errors": 0,
+    "error_percent": 0.0,
+    "average_ms": 95.45486111111111,
+    "p95_ms": 186,
+    "throughput_req_s": 100.76809010480015,
+    "cpu_mean_percent": 47.89476190476191,
+    "memory_max_mib": 47.524,
+    "profile": "complet"
+  },
+  {
+    "framework": "laravel",
+    "users": 10,
+    "scenario": "crud",
+    "repetition": 1,
+    "configured_duration_s": 60,
+    "samples": 5388,
+    "errors": 0,
+    "error_percent": 0.0,
+    "average_ms": 106.92167780252413,
+    "p95_ms": 188,
+    "throughput_req_s": 89.80748395699642,
+    "cpu_mean_percent": 47.85818181818182,
+    "memory_max_mib": 49.13,
+    "profile": "complet"
+  }
+]

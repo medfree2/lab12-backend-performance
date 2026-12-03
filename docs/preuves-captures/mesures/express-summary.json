@@ -1,0 +1,34 @@
+[
+  {
+    "framework": "express",
+    "users": 10,
+    "scenario": "read",
+    "repetition": 1,
+    "configured_duration_s": 60,
+    "samples": 124062,
+    "errors": 0,
+    "error_percent": 0.0,
+    "average_ms": 4.637600554561429,
+    "p95_ms": 6,
+    "throughput_req_s": 2069.493561086275,
+    "cpu_mean_percent": 47.39967741935484,
+    "memory_max_mib": 38.47,
+    "profile": "complet"
+  },
+  {
+    "framework": "express",
+    "users": 10,
+    "scenario": "crud",
+    "repetition": 1,
+    "configured_duration_s": 60,
+    "samples": 77181,
+    "errors": 0,
+    "error_percent": 0.0,
+    "average_ms": 7.433642995037639,
+    "p95_ms": 55,
+    "throughput_req_s": 1286.1570764385342,
+    "cpu_mean_percent": 48.611666666666665,
+    "memory_max_mib": 52.66,
+    "profile": "complet"
+  }
+]

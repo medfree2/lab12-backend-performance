@@ -1,0 +1,32 @@
+{
+  "laboratoire": 12,
+  "execution": "https://github.com/medfree2/lab12-backend-performance/actions/runs/47202989058",
+  "commit": "0979a3063f335bdd906e9fb5bc86b3ef4ed9ae80",
+  "environnement": "Applications Docker sur un runner Linux GitHub Actions ; navigateur Chromium",
+  "captures": [
+    {
+      "fichier": "lab12-03.jpg",
+      "sha256": "c6f7dccef6cd054e4403bb23c16d7a5f246e111dd76654032b4135c7353afc03"
+    },
+    {
+      "fichier": "lab12-04.jpg",
+      "sha256": "c601b59308b5d2327ac948383ba3a3fc028654efa26eaff32e9c849401fcbf03"
+    },
+    {
+      "fichier": "lab12-05.jpg",
+      "sha256": "add540cc6ae7b2152eb5ca45e9bf9bfdbaf4f0665a67d0788e4a77d8b03822b7"
+    },
+    {
+      "fichier": "lab12-06.jpg",
+      "sha256": "cbbbbdfabfb97290ee965f89752cb476b36b500173a58c70352c594493ae9c7d"
+    },
+    {
+      "fichier": "lab12-01.jpg",
+      "sha256": "dee75b6f8f0469d43622cf960b957b402e284ad7a992a408568e384553e5e579"
+    },
+    {
+      "fichier": "lab12-02.jpg",
+      "sha256": "e0a9e0d327e0f8cd1eff385319154befeec01e58aa5333b123e0c6b7490bd901"
+    }
+  ]
+}

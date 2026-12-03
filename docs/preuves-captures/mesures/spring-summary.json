@@ -1,0 +1,34 @@
+[
+  {
+    "framework": "spring",
+    "users": 10,
+    "scenario": "read",
+    "repetition": 1,
+    "configured_duration_s": 60,
+    "samples": 27695,
+    "errors": 0,
+    "error_percent": 0.0,
+    "average_ms": 20.79443942949991,
+    "p95_ms": 89,
+    "throughput_req_s": 461.8989642922664,
+    "cpu_mean_percent": 46.84483870967742,
+    "memory_max_mib": 249.2,
+    "profile": "complet"
+  },
+  {
+    "framework": "spring",
+    "users": 10,
+    "scenario": "crud",
+    "repetition": 1,
+    "configured_duration_s": 60,
+    "samples": 28615,
+    "errors": 0,
+    "error_percent": 0.0,
+    "average_ms": 20.075065525074262,
+    "p95_ms": 86,
+    "throughput_req_s": 476.9246154102568,
+    "cpu_mean_percent": 47.38366666666667,
+    "memory_max_mib": 290.6,
+    "profile": "complet"
+  }
+]

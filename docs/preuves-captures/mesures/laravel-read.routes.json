@@ -1,0 +1,6 @@
+{
+  "source": "results/benchmarks/laravel-10-r1/read.jtl",
+  "sha256_source": "3ab4c6c46095aa0e3e78285101683cb761d72926d62edce67199340aa686e9ca",
+  "samples": 6048,
+  "traitement": "Regroupement des identifiants dans les libellés de route uniquement"
+}

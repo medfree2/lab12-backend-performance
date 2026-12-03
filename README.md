@@ -140,8 +140,36 @@ Comparer les mêmes opérations, données, limites et durées. Le débit CRUD co
 
 Les **24 mesures complètes** totalisent **2 000 431 requêtes sans erreur HTTP**. Consulter le [tableau comparatif](docs/mesures/RAPPORT.md), le [CSV](docs/mesures/comparaison.csv), le [rapport HTML](docs/mesures/rapport.html) et l’[analyse critique](docs/mesures/ANALYSE.md). Les profils durent 60, 120, 180 et 240 secondes par scénario.
 
-## Captures d’exécution sous Windows
+## Captures après exécution
 
-Les captures des pages GitHub ont été retirées de ce README. Les nouvelles images seront prises par l’utilisateur sur Windows, après exécution des applications, puis intégrées ici après réception. Aucune capture Windows n’est présentée comme déjà disponible.
+Les 6 captures ci-dessous proviennent des applications ou des rapports réellement exécutés, dans Docker sur un runner Linux avec Chromium. Elles ne représentent ni des pages GitHub ni une exécution sous Windows.
 
-Consulter le [guide des six captures](docs/CAPTURES_WINDOWS.md). Les rapports d’exécution déjà vérifiés restent conservés dans les dossiers de preuves techniques.
+[Exécution source](https://github.com/medfree2/lab12-backend-performance/actions/runs/47202989058) · commit `0979a3063f335bdd906e9fb5bc86b3ef4ed9ae80` · [provenance et empreintes](docs/preuves-captures/execution.json).
+
+Ces captures concernent les mesures de 10 utilisateurs pendant 60 secondes par scénario de l’[exécution source](https://github.com/medfree2/lab12-backend-performance/actions/runs/47201114784), distinctes de la campagne complète de 24 mesures documentée plus haut. Les rapports sont régénérés à partir des JTL bruts conservés. Seuls les libellés contenant un identifiant sont regroupés sous `/api/products/{id}` ; les temps, statuts et nombres de requêtes restent inchangés. Les [métadonnées et mesures](docs/preuves-captures/mesures) permettent de vérifier cette provenance.
+
+### Spring Boot : rapport JMeter de lecture
+
+![Spring Boot : rapport JMeter de lecture](docs/captures/lab12-03.jpg)
+
+### Spring Boot : rapport JMeter CRUD
+
+![Spring Boot : rapport JMeter CRUD](docs/captures/lab12-04.jpg)
+
+### Express : rapport JMeter de lecture
+
+![Express : rapport JMeter de lecture](docs/captures/lab12-05.jpg)
+
+### Express : rapport JMeter CRUD
+
+![Express : rapport JMeter CRUD](docs/captures/lab12-06.jpg)
+
+### Laravel : rapport JMeter de lecture
+
+![Laravel : rapport JMeter de lecture](docs/captures/lab12-01.jpg)
+
+### Laravel : rapport JMeter CRUD
+
+![Laravel : rapport JMeter CRUD](docs/captures/lab12-02.jpg)
+
+La reproduction manuelle sous Windows est décrite dans le [guide des captures](docs/CAPTURES_WINDOWS.md).

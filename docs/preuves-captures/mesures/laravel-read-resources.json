@@ -1,0 +1,254 @@
+[
+  {
+    "timestamp": 1796331563.3113892,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 1.17,
+    "memory_mib": 5.387
+  },
+  {
+    "timestamp": 1796331563.3115578,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 0.0,
+    "memory_mib": 34.75
+  },
+  {
+    "timestamp": 1796331566.3817484,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 2.19,
+    "memory_mib": 5.613
+  },
+  {
+    "timestamp": 1796331566.3817747,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 50.39,
+    "memory_mib": 38.5
+  },
+  {
+    "timestamp": 1796331569.476976,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 3.96,
+    "memory_mib": 6.316
+  },
+  {
+    "timestamp": 1796331569.4770033,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 50.52,
+    "memory_mib": 40.82
+  },
+  {
+    "timestamp": 1796331571.5619566,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 2.06,
+    "memory_mib": 5.977
+  },
+  {
+    "timestamp": 1796331571.5619812,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 50.09,
+    "memory_mib": 40.69
+  },
+  {
+    "timestamp": 1796331574.651631,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 2.17,
+    "memory_mib": 5.84
+  },
+  {
+    "timestamp": 1796331574.6516564,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 50.28,
+    "memory_mib": 40.43
+  },
+  {
+    "timestamp": 1796331577.7322226,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 2.07,
+    "memory_mib": 5.828
+  },
+  {
+    "timestamp": 1796331577.7322483,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 50.02,
+    "memory_mib": 40.7
+  },
+  {
+    "timestamp": 1796331580.8111484,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 2.2,
+    "memory_mib": 5.98
+  },
+  {
+    "timestamp": 1796331580.8111818,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 51.24,
+    "memory_mib": 40.76
+  },
+  {
+    "timestamp": 1796331583.8813012,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 2.22,
+    "memory_mib": 6.055
+  },
+  {
+    "timestamp": 1796331583.8813272,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 50.16,
+    "memory_mib": 40.91
+  },
+  {
+    "timestamp": 1796331586.9639482,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 2.18,
+    "memory_mib": 5.832
+  },
+  {
+    "timestamp": 1796331586.963974,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 50.2,
+    "memory_mib": 40.76
+  },
+  {
+    "timestamp": 1796331590.0532265,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 3.85,
+    "memory_mib": 5.684
+  },
+  {
+    "timestamp": 1796331590.053252,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 50.14,
+    "memory_mib": 41.02
+  },
+  {
+    "timestamp": 1796331593.1483219,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 2.12,
+    "memory_mib": 5.98
+  },
+  {
+    "timestamp": 1796331593.1483505,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 50.36,
+    "memory_mib": 40.86
+  },
+  {
+    "timestamp": 1796331596.246593,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 2.09,
+    "memory_mib": 6.012
+  },
+  {
+    "timestamp": 1796331596.2466195,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 50.07,
+    "memory_mib": 41.09
+  },
+  {
+    "timestamp": 1796331599.3344448,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 4.06,
+    "memory_mib": 5.52
+  },
+  {
+    "timestamp": 1796331599.3344707,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 50.45,
+    "memory_mib": 41.22
+  },
+  {
+    "timestamp": 1796331602.4131863,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 2.07,
+    "memory_mib": 5.918
+  },
+  {
+    "timestamp": 1796331602.413214,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 51.02,
+    "memory_mib": 41.08
+  },
+  {
+    "timestamp": 1796331605.4998434,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 2.13,
+    "memory_mib": 5.719
+  },
+  {
+    "timestamp": 1796331605.499891,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 50.01,
+    "memory_mib": 41.2
+  },
+  {
+    "timestamp": 1796331608.5741057,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 2.05,
+    "memory_mib": 6.066
+  },
+  {
+    "timestamp": 1796331608.574131,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 50.54,
+    "memory_mib": 41.16
+  },
+  {
+    "timestamp": 1796331611.661037,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 2.2,
+    "memory_mib": 5.93
+  },
+  {
+    "timestamp": 1796331611.6610634,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 49.77,
+    "memory_mib": 41.11
+  },
+  {
+    "timestamp": 1796331614.7491233,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 2.08,
+    "memory_mib": 6.027
+  },
+  {
+    "timestamp": 1796331614.7491484,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 50.58,
+    "memory_mib": 41.27
+  },
+  {
+    "timestamp": 1796331617.8366776,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 2.06,
+    "memory_mib": 5.762
+  },
+  {
+    "timestamp": 1796331617.836707,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 50.17,
+    "memory_mib": 41.53
+  },
+  {
+    "timestamp": 1796331620.9329057,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 2.11,
+    "memory_mib": 5.914
+  },
+  {
+    "timestamp": 1796331620.9329307,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 50.03,
+    "memory_mib": 41.61
+  },
+  {
+    "timestamp": 1796331624.005857,
+    "container": "backend-lab-laravel-api-1",
+    "cpu_percent": 1.95,
+    "memory_mib": 5.609
+  },
+  {
+    "timestamp": 1796331624.0058784,
+    "container": "backend-lab-laravel-php-1",
+    "cpu_percent": 0.76,
+    "memory_mib": 38.17
+  }
+]

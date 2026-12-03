@@ -1,0 +1,6 @@
+{
+  "source": "results/benchmarks/express-10-r1/crud.jtl",
+  "sha256_source": "319d8c6efd4ee9517acb8a32a8934e40913d9480099fdc8a15d4a2fea702d7bd",
+  "samples": 77181,
+  "traitement": "Regroupement des identifiants dans les libellés de route uniquement"
+}

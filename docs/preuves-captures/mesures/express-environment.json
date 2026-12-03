@@ -1,0 +1,8 @@
+{
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "cpu_count": 4,
+  "commit": "2d12d483a06e36609e536f093fe6146ba8373e84",
+  "limits": "API: 0.5 CPU / 512 MiB ; Laravel FPM 448 MiB + nginx 64 MiB, nginx +0.1 CPU",
+  "jmeter": "5.6.3",
+  "sampling_interval_s": 1
+}

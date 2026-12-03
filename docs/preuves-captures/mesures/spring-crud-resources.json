@@ -1,0 +1,182 @@
+[
+  {
+    "timestamp": 1796331608.7266927,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 27.34,
+    "memory_mib": 240.3
+  },
+  {
+    "timestamp": 1796331610.808225,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 49.67,
+    "memory_mib": 242.5
+  },
+  {
+    "timestamp": 1796331612.8892403,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 49.52,
+    "memory_mib": 247.0
+  },
+  {
+    "timestamp": 1796331614.971002,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 49.84,
+    "memory_mib": 250.5
+  },
+  {
+    "timestamp": 1796331617.0291164,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 50.03,
+    "memory_mib": 256.2
+  },
+  {
+    "timestamp": 1796331619.1022327,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 49.64,
+    "memory_mib": 259.2
+  },
+  {
+    "timestamp": 1796331621.1679614,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 51.24,
+    "memory_mib": 267.3
+  },
+  {
+    "timestamp": 1796331623.2289011,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 49.42,
+    "memory_mib": 260.7
+  },
+  {
+    "timestamp": 1796331625.30393,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 49.8,
+    "memory_mib": 260.6
+  },
+  {
+    "timestamp": 1796331627.3825562,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 48.92,
+    "memory_mib": 261.4
+  },
+  {
+    "timestamp": 1796331629.4679239,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 49.88,
+    "memory_mib": 259.7
+  },
+  {
+    "timestamp": 1796331631.5266883,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 49.42,
+    "memory_mib": 260.5
+  },
+  {
+    "timestamp": 1796331633.6015713,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 49.5,
+    "memory_mib": 262.4
+  },
+  {
+    "timestamp": 1796331635.690343,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 49.68,
+    "memory_mib": 274.5
+  },
+  {
+    "timestamp": 1796331637.77969,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 49.86,
+    "memory_mib": 261.1
+  },
+  {
+    "timestamp": 1796331639.8498466,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 50.9,
+    "memory_mib": 265.4
+  },
+  {
+    "timestamp": 1796331641.9128911,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 50.33,
+    "memory_mib": 264.5
+  },
+  {
+    "timestamp": 1796331643.9918635,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 49.68,
+    "memory_mib": 262.0
+  },
+  {
+    "timestamp": 1796331646.0641851,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 49.61,
+    "memory_mib": 271.0
+  },
+  {
+    "timestamp": 1796331648.125407,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 50.23,
+    "memory_mib": 272.6
+  },
+  {
+    "timestamp": 1796331650.2009394,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 49.78,
+    "memory_mib": 269.4
+  },
+  {
+    "timestamp": 1796331652.295349,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 49.57,
+    "memory_mib": 267.6
+  },
+  {
+    "timestamp": 1796331654.3699646,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 50.06,
+    "memory_mib": 290.6
+  },
+  {
+    "timestamp": 1796331656.4337845,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 48.81,
+    "memory_mib": 281.0
+  },
+  {
+    "timestamp": 1796331658.5134556,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 49.21,
+    "memory_mib": 259.2
+  },
+  {
+    "timestamp": 1796331660.595987,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 50.16,
+    "memory_mib": 272.5
+  },
+  {
+    "timestamp": 1796331662.6744633,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 49.19,
+    "memory_mib": 261.5
+  },
+  {
+    "timestamp": 1796331664.7360816,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 49.84,
+    "memory_mib": 261.4
+  },
+  {
+    "timestamp": 1796331666.8207352,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 50.23,
+    "memory_mib": 263.4
+  },
+  {
+    "timestamp": 1796331668.8844292,
+    "container": "backend-lab-spring-api-1",
+    "cpu_percent": 0.15,
+    "memory_mib": 261.4
+  }
+]

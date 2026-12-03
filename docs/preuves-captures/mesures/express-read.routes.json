@@ -1,0 +1,6 @@
+{
+  "source": "results/benchmarks/express-10-r1/read.jtl",
+  "sha256_source": "a5f84a939668ef5af2ce55e60b89a3a11b8e596543777f95c26d1e7cc1b2ab16",
+  "samples": 124062,
+  "traitement": "Regroupement des identifiants dans les libellés de route uniquement"
+}

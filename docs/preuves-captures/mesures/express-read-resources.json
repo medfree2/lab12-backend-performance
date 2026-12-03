@@ -1,0 +1,188 @@
+[
+  {
+    "timestamp": 1796331544.6616943,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 0.01,
+    "memory_mib": 26.71
+  },
+  {
+    "timestamp": 1796331546.7532792,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.73,
+    "memory_mib": 35.69
+  },
+  {
+    "timestamp": 1796331548.8303473,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.67,
+    "memory_mib": 38.19
+  },
+  {
+    "timestamp": 1796331550.8991377,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 51.21,
+    "memory_mib": 37.72
+  },
+  {
+    "timestamp": 1796331552.9646187,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.75,
+    "memory_mib": 37.69
+  },
+  {
+    "timestamp": 1796331555.0649502,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.3,
+    "memory_mib": 38.04
+  },
+  {
+    "timestamp": 1796331557.15586,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.79,
+    "memory_mib": 38.02
+  },
+  {
+    "timestamp": 1796331559.2399313,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.21,
+    "memory_mib": 38.2
+  },
+  {
+    "timestamp": 1796331561.3176384,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.46,
+    "memory_mib": 38.09
+  },
+  {
+    "timestamp": 1796331563.3999248,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.06,
+    "memory_mib": 38.12
+  },
+  {
+    "timestamp": 1796331565.4661977,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.76,
+    "memory_mib": 37.86
+  },
+  {
+    "timestamp": 1796331567.537254,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.7,
+    "memory_mib": 37.93
+  },
+  {
+    "timestamp": 1796331569.6054592,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 51.98,
+    "memory_mib": 38.4
+  },
+  {
+    "timestamp": 1796331571.6711366,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.8,
+    "memory_mib": 37.7
+  },
+  {
+    "timestamp": 1796331573.745339,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.75,
+    "memory_mib": 38.2
+  },
+  {
+    "timestamp": 1796331575.8721566,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.67,
+    "memory_mib": 37.87
+  },
+  {
+    "timestamp": 1796331577.9465349,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.47,
+    "memory_mib": 38.0
+  },
+  {
+    "timestamp": 1796331580.0234041,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.92,
+    "memory_mib": 38.02
+  },
+  {
+    "timestamp": 1796331582.0847056,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.33,
+    "memory_mib": 37.91
+  },
+  {
+    "timestamp": 1796331584.148114,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.17,
+    "memory_mib": 38.17
+  },
+  {
+    "timestamp": 1796331586.220146,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.94,
+    "memory_mib": 37.88
+  },
+  {
+    "timestamp": 1796331588.279403,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.15,
+    "memory_mib": 38.11
+  },
+  {
+    "timestamp": 1796331590.3453188,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 51.13,
+    "memory_mib": 37.92
+  },
+  {
+    "timestamp": 1796331592.4204066,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.61,
+    "memory_mib": 37.98
+  },
+  {
+    "timestamp": 1796331594.4847538,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.4,
+    "memory_mib": 38.47
+  },
+  {
+    "timestamp": 1796331596.5542264,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.32,
+    "memory_mib": 37.93
+  },
+  {
+    "timestamp": 1796331598.628406,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.61,
+    "memory_mib": 38.36
+  },
+  {
+    "timestamp": 1796331600.6964297,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.98,
+    "memory_mib": 38.06
+  },
+  {
+    "timestamp": 1796331602.7563798,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 51.18,
+    "memory_mib": 37.93
+  },
+  {
+    "timestamp": 1796331604.82979,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 50.33,
+    "memory_mib": 38.16
+  },
+  {
+    "timestamp": 1796331606.8892689,
+    "container": "backend-lab-express-api-1",
+    "cpu_percent": 0.0,
+    "memory_mib": 37.35
+  }
+]
