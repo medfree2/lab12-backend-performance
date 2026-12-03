@@ -140,30 +140,8 @@ Comparer les mêmes opérations, données, limites et durées. Le débit CRUD co
 
 Les **24 mesures complètes** totalisent **2 000 431 requêtes sans erreur HTTP**. Consulter le [tableau comparatif](docs/mesures/RAPPORT.md), le [CSV](docs/mesures/comparaison.csv), le [rapport HTML](docs/mesures/rapport.html) et l’[analyse critique](docs/mesures/ANALYSE.md). Les profils durent 60, 120, 180 et 240 secondes par scénario.
 
-## Captures d’écran réelles
+## Captures d’exécution sous Windows
 
-Ces captures proviennent du navigateur et montrent les fichiers du dépôt et les étapes réellement exécutées. Une étape réussie ne signifie pas que toute la chaîne est terminée.
+Les captures des pages GitHub ont été retirées de ce README. Les nouvelles images seront prises par l’utilisateur sur Windows, après exécution des applications, puis intégrées ici après réception. Aucune capture Windows n’est présentée comme déjà disponible.
 
-### 1. Script de mesure reproductible
-
-![Script de mesure reproductible](docs/captures/lab12-01.jpg)
-
-### 2. Configuration Docker Compose
-
-![Configuration Docker Compose](docs/captures/lab12-02.jpg)
-
-### 3. Contrat OpenAPI
-
-![Contrat OpenAPI](docs/captures/lab12-03.jpg)
-
-### 4. Scénario JMeter de création, modification et suppression
-
-![Scénario JMeter de création, modification et suppression](docs/captures/lab12-04.jpg)
-
-### 5. Mesure Express à 10 utilisateurs réussie
-
-![Mesure Express à 10 utilisateurs réussie](docs/captures/lab12-05.jpg)
-
-### 6. Les douze configurations et le rapport sont validés
-
-![Validation complète des mesures JMeter](docs/captures/lab12-06.jpg)
+Consulter le [guide des six captures](docs/CAPTURES_WINDOWS.md). Les rapports d’exécution déjà vérifiés restent conservés dans les dossiers de preuves techniques.
