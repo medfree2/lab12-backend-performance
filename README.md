@@ -1,5 +1,24 @@
 # Lab 12 — Comparaison des performances et architectures backend
 
+## Guide de lecture et livrables
+
+Ce README est le document principal du laboratoire de comparaison. Il décrit les applications, le protocole de charge, les résultats observés, leurs limites et leur reproduction.
+
+| Livrable | Fichiers et preuves |
+| --- | --- |
+| Trois architectures comparées | [Spring Boot](spring-api/), [Express](express-api/), [Laravel](laravel-api/) |
+| Protocole de mesure | [Lecture JMeter](jmeter/read.jmx), [CRUD JMeter](jmeter/crud.jmx), paramètres détaillés ci-dessous |
+| Résultats des 24 mesures complètes | [Tableau comparatif](docs/mesures/RAPPORT.md), [données CSV](docs/mesures/comparaison.csv), [rapport HTML](docs/mesures/rapport.html) |
+| Analyse et limites | [Interprétation des mesures](docs/mesures/ANALYSE.md) |
+| Captures après exécution | [Six rapports JMeter en images ci-dessous](#captures-après-exécution), [provenance](docs/preuves-captures/execution.json) |
+| Reproduction | Commandes Docker et JMeter, durées et charges dans les sections suivantes |
+
+## Synthèse et conclusion
+
+La campagne complète comprend **24 mesures et 2 000 431 requêtes sans erreur HTTP**. Express obtient le meilleur débit de lecture aux quatre charges. À 200 utilisateurs en CRUD, Spring atteint 741,11 requêtes/s contre 639,71 pour Express. À cette charge, Laravel présente une latence moyenne supérieure à 3 secondes : l’absence d’erreurs ne suffit donc pas à garantir une réponse rapide.
+
+Ces observations concernent une configuration et une seule répétition par combinaison sur des runners partagés. Elles ne permettent pas de classer universellement les frameworks. L’[analyse critique](docs/mesures/ANALYSE.md) détaille la mémoire, le CPU, les biais de configuration et les améliorations du protocole. Les captures illustrent une campagne distincte de 10 utilisateurs, identifiée dans leur section.
+
 ## Objectif
 
 Trois API produit fonctionnellement comparables : Java 21 / Spring Boot 3.5 / JPA, Node.js 22 / Express 5 / mysql2, PHP 8.4 / Laravel 12 / Eloquent. Les trois utilisent MySQL 8.4, la même table et les mêmes données. L’historique des projets précédents est expliqué dans [PROVENANCE.md](docs/PROVENANCE.md).
@@ -94,11 +113,12 @@ Les volumes sont conservés par `down`. La suppression volontaire du volume de t
 
 Le workflow **Validation complète** exécute les tests des trois langages, puis construit et démarre le Compose réel. Il vérifie les endpoints, lance Newman et conserve les rapports, journaux Docker et tailles des images comme artefacts GitHub Actions. La suite Laravel est rejouée sur un service MySQL de test distinct.
 
-Voir les exécutions dans l’onglet Actions. Les preuves de l’exécution livrée et les captures réelles sont dans `docs/` lorsqu’elles ont été rapatriées. Les QCM MLIAEdu ne sont pas passés par ces scripts.
+Les preuves d’exécution et les captures sont incluses dans `docs/` et accessibles par les liens de ce README. Les exécutions reproductibles sont également disponibles dans l’onglet Actions.
 
 ## Références
 
-- [Consignes du Lab 11](https://mliaedu.toubkalit.com/student/courses/53/labs/512)
+- [Consignes du Lab 12](https://mliaedu.toubkalit.com/student/courses/53/labs/513)
+- [Lab 11 : base documentaire et conteneurisation](https://mliaedu.toubkalit.com/student/courses/53/labs/512)
 - [Springdoc](https://springdoc.org/)
 - [L5-Swagger](https://github.com/DarkaOnLine/L5-Swagger)
 - [Démarrage et santé Docker Compose](https://docs.docker.com/compose/how-tos/startup-order/)
