@@ -192,4 +192,3 @@ Ces captures concernent les mesures de 10 utilisateurs pendant 60 secondes par s
 
 ![Laravel : rapport JMeter CRUD](docs/captures/lab12-02.jpg)
 
-La reproduction manuelle sous Windows est décrite dans le [guide des captures](docs/CAPTURES_WINDOWS.md).
