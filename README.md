@@ -162,7 +162,7 @@ Les **24 mesures complètes** totalisent **2 000 431 requêtes sans erreur HTTP*
 
 ## Captures après exécution
 
-Les 6 captures ci-dessous proviennent des applications ou des rapports réellement exécutés, dans Docker sur un runner Linux avec Chromium. Elles ne représentent ni des pages GitHub ni une exécution sous Windows.
+Les 6 captures ci-dessous proviennent des applications ou des rapports réellement exécutés, dans Docker sur un runner Linux avec Chromium.
 
 [Exécution source](https://github.com/medfree2/lab12-backend-performance/actions/runs/47202989058) · commit `0979a3063f335bdd906e9fb5bc86b3ef4ed9ae80` · [provenance et empreintes](docs/preuves-captures/execution.json).
 
